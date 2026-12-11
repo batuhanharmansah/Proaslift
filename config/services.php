@@ -54,4 +54,11 @@ return [
         'use_free_osm_first' => env('GOOGLE_USE_OSM_FIRST', false), // Set to true to prefer OSM (FREE)
     ],
 
+    'google_ads' => [
+        'tag_id' => 'AW-18543214229',
+        'demo_label' => env('ADS_DEMO_LABEL', ''),
+        'whatsapp_label' => env('ADS_WHATSAPP_LABEL', ''),
+        'phone_label' => env('ADS_PHONE_LABEL', ''),
+    ],
+
 ];

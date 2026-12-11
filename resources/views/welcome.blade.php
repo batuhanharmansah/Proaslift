@@ -4,7 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Asansör Bakım Firmaları İçin Yönetim Yazılımı | ProAsLift</title>
-    <meta name="description" content="ProAsLift, asansör bakım firmaları için geliştirilmiş operasyon yönetim sistemidir. Binalar, bakım, rota planlama, depo, finans ve resmi belge süreçlerinizi tek panelden yönetin.">
+    @php
+        $seoService = $seo ?? app(\App\Services\SeoContentService::class);
+        $homeMetaDescription = 'ProAsLift asansör bakım programı ile bina, periyodik bakım, arıza, rota, depo, teklif ve cari süreçlerinizi web ve mobilde tek panelden yönetin.';
+        $homeSchemas = [
+            $seoService->organizationSchema(),
+            $seoService->websiteSchema(),
+            $seoService->softwareApplicationSchema(),
+            $seoService->faqSchema($seoService->homepageFaqs()),
+        ];
+    @endphp
+    @include('public.partials.seo-head', [
+        'canonical' => $seoService->canonicalUrl('/'),
+        'pageTitle' => 'Asansör Bakım Firmaları İçin Yönetim Yazılımı | ProAsLift',
+        'ogTitle' => 'Asansör Bakım Firmaları İçin Yönetim Yazılımı | ProAsLift',
+        'metaDescription' => $homeMetaDescription,
+        'ogDescription' => $homeMetaDescription,
+        'ogType' => 'website',
+        'schemas' => $homeSchemas,
+    ])
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -836,6 +854,7 @@
                 <ul class="nav-links">
                     <li><a href="#nasil-calisir">Nasıl Çalışır</a></li>
                     <li><a href="#modules">Modüller</a></li>
+                    <li><a href="{{ route('public.blog.index') }}">Blog</a></li>
                     <li><a href="#sss">SSS</a></li>
                     <li><a href="#contact">İletişim</a></li>
                 </ul>
@@ -996,6 +1015,10 @@
                         <li>Personel ve teknisyen yönetimi</li>
                         <li>Arıza bildirimi — fotoğraflı kayıt, teknisyene anında iletim</li>
                     </ul>
+                    <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                        <a href="{{ route('public.modules.show', 'bakim-takibi') }}" style="color: #2563eb; font-weight: 600; font-size: 0.9rem; text-decoration: none;">Bakım Takibi →</a>
+                        <a href="{{ route('public.modules.show', 'ariza-takibi') }}" style="color: #2563eb; font-weight: 600; font-size: 0.9rem; text-decoration: none;">Arıza Takibi →</a>
+                    </div>
                 </div>
 
                 <div class="module-card animate-fade-in-up">
@@ -1006,6 +1029,9 @@
                         <li>En yakından en uzağa otomatik sıralama</li>
                         <li>Tek dokunuşla çoklu duraklı rota</li>
                     </ul>
+                    <div style="margin-top: 1rem;">
+                        <a href="{{ route('public.modules.show', 'rota-planlama') }}" style="color: #2563eb; font-weight: 600; font-size: 0.9rem; text-decoration: none;">Rota Planlama Detayları →</a>
+                    </div>
                 </div>
 
                 <div class="module-card animate-fade-in-up">
@@ -1016,6 +1042,10 @@
                         <li>Kurtarma formu kaydı</li>
                         <li>Etiket süresi takibi ve otomatik uyarı</li>
                     </ul>
+                    <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                        <a href="{{ route('public.modules.show', 'qr-etiket-takibi') }}" style="color: #2563eb; font-weight: 600; font-size: 0.9rem; text-decoration: none;">QR & Etiket Takibi →</a>
+                        <a href="{{ route('public.modules.show', 'teklif-onayi') }}" style="color: #2563eb; font-weight: 600; font-size: 0.9rem; text-decoration: none;">Teklif Onayı →</a>
+                    </div>
                 </div>
 
                 <div class="module-card animate-fade-in-up">
@@ -1026,6 +1056,10 @@
                         <li>Gelir-gider, cari hesap, çek-senet takibi</li>
                         <li>Çalışan rolünde finansal veriler gizlenir</li>
                     </ul>
+                    <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                        <a href="{{ route('public.modules.show', 'depo') }}" style="color: #2563eb; font-weight: 600; font-size: 0.9rem; text-decoration: none;">Depo & Stok →</a>
+                        <a href="{{ route('public.modules.show', 'cari-tahsilat') }}" style="color: #2563eb; font-weight: 600; font-size: 0.9rem; text-decoration: none;">Cari & Tahsilat →</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1085,7 +1119,7 @@
     </section>
 
     <!-- CTA / Lead Form Section -->
-    <section class="section cta">
+    <section class="section cta" id="demo-form">
         <div class="container">
             <div class="cta-inner">
                 <div>
@@ -1145,8 +1179,9 @@
                 </div>
 
                 <div class="footer-section">
-                    <h3>Destek</h3>
+                    <h3>Destek & Rehberler</h3>
                     <ul>
+                        <li><a href="{{ route('public.blog.index') }}">Blog</a></li>
                         <li><a href="#sss">Sıkça Sorulan Sorular</a></li>
                         <li><a href="#contact">İletişim</a></li>
                     </ul>
@@ -1171,6 +1206,10 @@
             </div>
 
             <div class="footer-bottom">
+                <p style="margin-bottom: 0.5rem;">
+                    ProAsLift bir <a href="https://harmansahyazilim.com" target="_blank" rel="noopener" style="color: #93c5fd; font-weight: 600;">Harmanşah Yazılım</a> ürünüdür.
+                    Diğer ürünümüz: <a href="https://voice.harmansahyazilim.com" target="_blank" rel="noopener" style="color: #93c5fd; font-weight: 600;">Harmanşah Voice</a>
+                </p>
                 <p>&copy; {{ date('Y') }} ProAsLift — Harmanşah Yazılım. Tüm hakları saklıdır.</p>
             </div>
         </div>
@@ -1220,6 +1259,14 @@
                 const name = document.getElementById('lead-name').value.trim();
                 const phone = document.getElementById('lead-phone').value.trim();
                 const count = document.getElementById('lead-count').value;
+
+                if (!company || !name || !phone) {
+                    return;
+                }
+
+                if (typeof window.trackConversion === 'function') {
+                    window.trackConversion('demo');
+                }
 
                 const message = `Merhaba, ProAsLift demo talebim var.%0A%0AFirma: ${encodeURIComponent(company)}%0AYetkili: ${encodeURIComponent(name)}%0ATelefon: ${encodeURIComponent(phone)}%0AYönetilen asansör sayısı: ${encodeURIComponent(count)}`;
 

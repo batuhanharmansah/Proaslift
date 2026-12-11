@@ -34,6 +34,8 @@ use App\Http\Controllers\Portal\PortalController;
 use App\Http\Controllers\CheckController;
 use App\Http\Controllers\ComplianceDocumentController;
 use App\Http\Controllers\HrFleetController;
+use App\Http\Controllers\PublicContentController;
+use App\Http\Controllers\PublicSeoController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -48,9 +50,21 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Ana sayfa - Landing page
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PublicContentController::class, 'home'])->name('home');
+
+// Herkese açık modül sayfaları
+Route::get('/moduller/{slug}', [PublicContentController::class, 'module'])->name('public.modules.show');
+
+// Herkese açık blog sayfaları
+Route::get('/blog', [PublicContentController::class, 'blogIndex'])->name('public.blog.index');
+Route::get('/blog/{slug}', [PublicContentController::class, 'blogShow'])->name('public.blog.show');
+
+// Teknik SEO & GEO dosyaları
+Route::get('/sitemap.xml', [PublicSeoController::class, 'sitemap'])->name('public.sitemap');
+Route::get('/robots.txt', [PublicSeoController::class, 'robots'])->name('public.robots');
+Route::get('/llms.txt', [PublicSeoController::class, 'llms'])->name('public.llms');
+Route::get('/llms-full.txt', [PublicSeoController::class, 'llmsFull'])->name('public.llms-full');
+Route::get('/og/proaslift.png', [PublicSeoController::class, 'ogImage'])->name('public.og-image');
 
 // Yasal sayfalar (public)
 Route::get('/kvkk', function () {

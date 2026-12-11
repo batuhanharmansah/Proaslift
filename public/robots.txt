@@ -1,2 +1,34 @@
 User-agent: *
-Disallow:
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /dashboard
+Disallow: /employee
+Disallow: /super-admin
+Disallow: /portal
+Disallow: /system-monitor
+Disallow: /api
+Disallow: /profile
+Disallow: /binalar
+Disallow: /personeller
+Disallow: /bakim-takibi
+Disallow: /bakim
+Disallow: /ariza-bildirimi
+Disallow: /depo
+Disallow: /finansal
+Disallow: /teklifler
+Disallow: /cariler
+Disallow: /cek-senet
+Disallow: /belgeler
+Disallow: /hakedis-arac-takip
+Disallow: /elevator-labels
+Disallow: /raporlar
+Disallow: /settings
+Disallow: /is-takibi
+Disallow: /konum-takibi
+Disallow: /company-profile
+Disallow: /onay
+Disallow: /teklif/onay
+
+Sitemap: https://www.proaslift.com/sitemap.xml
